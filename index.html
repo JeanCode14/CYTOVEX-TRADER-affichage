@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CYTOVEX TRADER · affichage</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Affichage à distance, lecture seule. By Jean GUILLAUME */
+/* Identité « forêt, crème et bronze » tirée du logo (v0.0.0.13) */
+:root{--bg:#F4EFE3;--card:#FFFDF8;--line:#DDD3BC;--txt:#1E2B12;--muted:#5D6450;--blue:#7A5426;--up:#2E7A32;--down:#B0442E;--neutre:#EFE9DB;--upbg:#E2EFD8;--downbg:#F7E2DB;--btn:#5F6E2A;--btntxt:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121A0B;--card:#1A2512;--line:#2E3B22;--txt:#F2E6C8;--muted:#A9AD94;--blue:#D9B781;--up:#9CCB6B;--down:#E68A70;--neutre:rgba(242,230,200,.08);--upbg:rgba(156,203,107,.15);--downbg:rgba(230,138,112,.15);--btn:#8E9A4E;--btntxt:#121A0B;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:600}
+.mono,td.n{font-family:"JetBrains Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.marque{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.marque img{width:40px;height:40px;border-radius:10px}
+.marque b{font:600 15px Montserrat,sans-serif;letter-spacing:.08em}.marque small{display:block;color:#A77A44;font:600 10px Montserrat,sans-serif;letter-spacing:.42em;margin-top:2px}
+.accueil{text-align:center;margin-bottom:22px}.accueil .cx-emblem{width:140px;height:auto}
+.accueil .nom{font:600 28px Montserrat,sans-serif;letter-spacing:.08em;margin-top:12px;color:#F2E6C8}.accueil .sous{font:600 12px Montserrat,sans-serif;letter-spacing:.5em;color:#C9A26A;margin-top:6px;padding-left:.5em}
+.carte{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.carte h2{font-size:16px;margin-bottom:10px}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
+.kpi span{font-size:12px;color:var(--muted)}.kpi b{display:block;font:600 22px "JetBrains Mono",monospace;margin-top:4px}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.etat{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.etat .paper{background:var(--txt);color:var(--bg);font-weight:600;font-size:12px;padding:2px 10px;border-radius:99px}
+.point{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px}.point.ok{background:var(--up)}.point.ko{background:var(--down)}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);font-size:13px}td.n,th.n{text-align:right}
+.case{border-radius:8px;padding:7px 4px;text-align:center;background:var(--neutre);font-size:11px;color:var(--muted)}
+.case b{display:block;font:600 13px "JetBrains Mono",monospace;color:var(--txt)}.case.pos{background:var(--upbg)}.case.neg{background:var(--downbg)}
+.defile{overflow-x:auto}
+.jauge{display:inline-block;width:56px;height:5px;border-radius:99px;background:var(--neutre);vertical-align:middle;overflow:hidden;margin-right:4px}.jauge i{display:block;height:100%;background:var(--up)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--neutre)}
+form{max-width:380px;margin:7vh auto 0;background:radial-gradient(ellipse at 50% 20%,#24341A,#16210D 70%);border-radius:16px;padding:30px 26px 18px;color:#F2E6C8}
+form label,form .muted{color:#BDB89E}form input[type=password]{background:#0F170A;border-color:#33422A;color:#F2E6C8}form .erreur{color:#E68A70}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=password]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:var(--card);color:var(--txt)}
+button{width:100%;height:44px;margin-top:12px;border:0;border-radius:10px;background:#8E9A4E;color:#121A0B;font:600 15px Inter,sans-serif;cursor:pointer}button:hover{background:#A2AE5E}
+.case-coche{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.erreur{color:var(--down);margin-top:10px;font-size:13px;min-height:18px}
+</style>
+</head>
+<body>
+<main>
+  <div class="marque" id="marque" hidden><img src="icone.svg" alt="">
+    <div><b>CYTOVEX</b><small>TRADER</small></div></div>
+
+  <form id="connexion">
+    <div class="accueil"><!-- symbole:debut --><svg class="cx-emblem" viewBox="292 112 736 690" aria-hidden="true"><defs><linearGradient id="adv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEB86A"/><stop offset="1" stop-color="#6F7D38"/></linearGradient><linearGradient id="adc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2E6C8"/><stop offset="1" stop-color="#E4D0A4"/></linearGradient><linearGradient id="adb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5F2E"/><stop offset=".65" stop-color="#A77A44"/><stop offset="1" stop-color="#D9B781"/></linearGradient><linearGradient id="adk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6F7D38"/><stop offset="1" stop-color="#AEB86A"/></linearGradient><linearGradient id="ads" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F2E6C8" stop-opacity=".9"/><stop offset="1" stop-color="#F2E6C8"/></linearGradient><mask id="adm" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><rect width="1254" height="1254" fill="#fff"/><path d="M310 690 C560 655 830 565 952 425 C1003 366 1004 300 940 265 C982 302 978 352 934 402 C812 535 560 648 310 690 Z" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><path d="M540 664 C735 622 905 545 985 430 C1003 404 1010 378 1006 352 C1016 440 962 515 880 568 C790 627 660 660 540 664 Z" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"/><path d="M318 602 L414 548" stroke="#000" stroke-width="24"/></mask></defs><g mask="url(#adm)"><path class="cx-h1" d="M365 590 L365 305 L625 155" stroke="url(#adv)" pathLength="1" fill="none" stroke-width="64" stroke-linejoin="round"/><path class="cx-h2" d="M625 155 L885 305 L885 425" stroke="url(#adc)" pathLength="1" fill="none" stroke-width="64" stroke-linejoin="round"/><path class="cx-h3" d="M885 505 L885 605 L625 755 L500 683" stroke="url(#adb)" pathLength="1" fill="none" stroke-width="64" stroke-linejoin="round"/><path class="cx-h4" d="M365 580 L365 605 L420 637" stroke="#D9B781" pathLength="1" fill="none" stroke-width="64" stroke-linejoin="round"/></g><g class="cx-b cx-b1" fill="url(#adk)"><rect x="473" y="440" width="10" height="175" rx="2"/><rect x="447" y="475" width="62" height="100" rx="3"/></g><g class="cx-b cx-b2" fill="#F2E6C8"><rect x="564" y="393" width="10" height="195" rx="2"/><rect x="538" y="433" width="62" height="120" rx="3"/></g><g class="cx-b cx-b3" fill="#AEB86A"><rect x="654" y="331" width="10" height="222" rx="2"/><rect x="628" y="377" width="62" height="131" rx="3"/></g><g class="cx-b cx-b4" fill="url(#adk)"><rect x="748" y="277" width="10" height="231" rx="2"/><rect x="722" y="318" width="62" height="145" rx="3"/></g><path class="cx-cr" d="M540 664 C735 622 905 545 985 430 C1003 404 1010 378 1006 352 C1016 440 962 515 880 568 C790 627 660 660 540 664 Z" fill="#8E9A4E"/><path class="cx-sw" d="M310 690 C560 655 830 565 952 425 C1003 366 1004 300 940 265 C982 302 978 352 934 402 C812 535 560 648 310 690 Z" fill="url(#ads)"/></svg><!-- symbole:fin --><div class="nom">CYTOVEX</div><div class="sous">TRADER</div></div>
+    <h1 style="font-size:18px;margin-bottom:6px">Affichage à distance</h1>
+    <p class="muted" style="margin-bottom:18px">Lecture seule. Les données sont chiffrées : seul le mot de passe permet de les lire.</p>
+    <label for="mdp">Mot de passe</label>
+    <input type="password" id="mdp" autocomplete="current-password" required>
+    <label class="case-coche"><input type="checkbox" id="retenir"> Se souvenir sur cet appareil</label>
+    <button type="submit">Ouvrir</button>
+    <p class="erreur" id="erreur" role="alert"></p>
+  </form>
+
+  <div id="vue" hidden></div>
+</main>
+<script>
+"use strict";
+const URL_DONNEES = "https://raw.githubusercontent.com/JeanCode14/CYTOVEX-TRADER-affichage/donnees/donnees.json";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const nb = (v, d = 2) => v == null ? "—" : Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 2) => { if (v == null) return "—"; v = Number(Number(v).toFixed(d));
+  return `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v < 0 ? "−" : "+"}${nb(Math.abs(v), d)} %</span>`; };
+const heure = t => new Date(t * 1000).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const NOMS = { trend_following: "Trend Following", mean_reversion: "Mean Reversion", momentum: "Momentum", hybride_ia: "Hybride IA" };
+const BASES = { cassure: "Cassure", retour_vwap: "Retour au VWAP", momentum_ema: "Momentum EMA" };
+let MDP = null, minuteur = null;
+
+async function dechiffrer(enveloppe, mdp) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp), "PBKDF2", false, ["deriveKey"]);
+  const cle = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(enveloppe.sel), iterations: enveloppe.iterations },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const clair = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(enveloppe.iv) }, cle, b64(enveloppe.donnees));
+  return JSON.parse(new TextDecoder().decode(clair));
+}
+
+async function charger() {
+  const r = await fetch(URL_DONNEES + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("Données introuvables (" + r.status + ").");
+  return dechiffrer(await r.json(), MDP);
+}
+
+function compteur(comptes) {
+  const tous = comptes.filter(c => c.compteur); if (!tous.length) return "";
+  const l = tous.filter(c => c.compteur.trades).sort((a, b) => b.compteur.trades - a.compteur.trades), vides = tous.length - l.length;
+  const k0 = tous[0].compteur, date = t => new Date(t * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+  const barre = (v, m) => `<span class="jauge"><i style="width:${Math.min(100, v / m * 100).toFixed(1)}%"></i></span>`;
+  return `<div class="carte"><h2>Compteur avant conclusion fiable</h2>
+    <p class="muted" style="font-size:12px;margin-bottom:8px">Seuils : ${k0.jours_min} jours, ${k0.trades_min} trades, ${k0.trades_min_regime} trades dans chacun des 4 régimes. Date extrapolée du rythme observé.</p>
+    <div class="defile"><table><tr><th>Compte</th><th>Durée</th><th>Trades</th><th>Régimes</th><th>Conclusion vers</th></tr>
+    ${l.map(c => { const k = c.compteur; return `<tr><td>${esc(c.titre)}</td><td class="mono">${barre(k.jours, k.jours_min)} ${nb(k.jours, 1)} / ${k.jours_min} j</td>
+      <td class="mono">${barre(k.trades, k.trades_min)} ${k.trades} / ${k.trades_min}</td><td class="mono">${k.regimes_ok} / 4</td>
+      <td>${k.estimation_ts ? (k.au_plus_tot ? "pas avant le " : "") + date(k.estimation_ts) + (k.approximative ? ' <span class="muted">(approx.)</span>' : "") : '<span class="muted">pas encore estimable</span>'}</td></tr>`; }).join("")}
+    ${vides ? `<tr><td colspan="5" class="muted">${vides} compte(s) sans trade : pas encore estimable (${nb(k0.jours, 1)} / ${k0.jours_min} j)</td></tr>` : ""}</table></div></div>`;
+}
+
+function afficher(d) {
+  const age = Math.round((Date.now() / 1000 - d.genere_a) / 60);
+  const fraicheur = `Données du ${heure(d.genere_a)} (il y a ${age} min)`;
+  if (d.indisponible) { $("#vue").innerHTML = `<div class="carte"><h2>Application arrêtée</h2><p class="muted">${esc(d.indisponible)} ${fraicheur}.</p></div>`; return; }
+  const tot = d.portefeuilles.reduce((a, p) => a + p.valeur, 0), cap = d.portefeuilles.reduce((a, p) => a + p.capital, 0) || 1;
+  const m = d.moteurs, ct = Object.fromEntries(d.court_terme.map(c => [c.strategie, c]));
+  const meta = d.meta;
+  $("#vue").innerHTML = `
+  <div class="carte etat"><span class="paper">PAPER</span><span><span class="point ${m.erreur ? "ko" : m.actif ? "ok" : ""}"></span>${m.actif ? "Moteurs crypto en marche" : "Moteurs crypto arrêtés"}</span>
+    <span><span class="point ${m.ia_continu ? "ok" : ""}"></span>Mode continu IA : ${m.ia_continu ? "actif" : "arrêté"}</span>
+    <span class="mono">v${esc(d.version)}</span><span style="${age > 20 ? "color:var(--down)" : ""}">${fraicheur}</span></div>
+  <div class="grille">
+    <div class="carte kpi" style="margin:0"><span>Capital virtuel (actions)</span><b>${nb(tot)} €</b></div>
+    <div class="carte kpi" style="margin:0"><span>Performance globale</span><b>${pct((tot / cap - 1) * 100)}</b></div>
+    ${d.reference.map(c => `<div class="carte kpi" style="margin:0"><span>${esc(c.titre)}</span><b>${pct(c.performance_pct)}</b></div>`).join("")}
+  </div>
+  <div class="carte"><h2>Comptes court terme : stratégie × durée</h2><div class="defile"><table><tr><th></th>${[15, 30, 60, 120, 240].map(h => `<th style="text-align:center">${h < 60 ? h + " min" : h / 60 + " h"}</th>`).join("")}</tr>
+    ${Object.keys(BASES).map(b => `<tr><td><b>${BASES[b]}</b></td>${[15, 30, 60, 120, 240].map(h => { const c = ct[`${b}_15m_h${h}`]; if (!c) return "<td>—</td>";
+      const s = !c.trades && !c.positions ? "" : c.performance_pct > 0 ? "pos" : c.performance_pct < 0 ? "neg" : "";
+      return `<td style="padding:3px"><div class="case ${s}"><b>${pct(c.performance_pct)}</b>${c.trades} trade(s)<br>critères ${esc(c.criteres)}</div></td>`; }).join("")}</tr>`).join("")}</table></div></div>
+  ${compteur([...d.court_terme, ...d.reference.map(c => ({ ...c, titre: c.titre + " · 1 min" }))])}
+  <div class="carte"><h2>Dernière décision de la Meta-AI</h2>${meta ? `
+    <p><span class="pill">${esc(meta.decision)}</span> <span class="mono">${esc(meta.instrument)}</span> · ${heure(meta.t)} · régime ${esc(meta.regime || "—")}</p>
+    <p class="muted" style="margin:6px 0">Gain attendu <span class="mono">${nb(meta.gain, 3)} %</span> · seuil <span class="mono">${nb(meta.seuil, 3)} %</span></p>
+    <p style="font-size:13px">${esc(meta.pourquoi || "")}</p>
+    ${(meta.controle || []).map(c => `<div style="font-size:13px;margin-top:3px"><span class="mono ${c.ok === null ? "muted" : c.ok ? "up" : "down"}">${c.ok === null ? "○" : c.ok ? "✓" : "✕"}</span> ${esc(c.regle)}</div>`).join("")}` : `<p class="muted">Aucune délibération.</p>`}</div>
+  <div class="carte"><h2>Portefeuilles virtuels (actions)</h2><table><tr><th>Stratégie</th><th class="n">Valeur</th><th class="n">Perf.</th><th class="n">Positions</th></tr>
+    ${d.portefeuilles.map(p => `<tr><td>${esc(NOMS[p.strategie] || p.strategie)}</td><td class="n">${nb(p.valeur)} €</td><td class="n">${pct(p.performance_pct)}</td><td class="n">${p.positions}</td></tr>`).join("")}</table></div>
+  <div class="carte"><h2>Décisions récentes de la Meta-AI</h2><div class="defile"><table><tr><th>Heure</th><th>Paire</th><th>Décision</th><th class="n">Gain attendu</th></tr>
+    ${d.decisions.map(x => `<tr><td class="mono">${heure(x.t)}</td><td>${esc(x.instrument)}</td><td>${esc(x.decision || "—")}</td><td class="n">${nb(x.gain, 3)} %</td></tr>`).join("")}</table></div></div>
+  <div class="carte"><h2>Derniers ordres simulés (crypto)</h2>${d.ordres.length ? `<div class="defile"><table><tr><th>Heure</th><th>Compte</th><th>Paire</th><th>Sens</th><th class="n">Résultat</th></tr>
+    ${d.ordres.map(o => `<tr><td class="mono">${heure(o.t)}</td><td>${esc(o.compte)}</td><td>${esc(o.symbole)}</td><td>${esc(o.sens)}</td><td class="n">${o.resultat == null ? "—" : `<span class="${o.resultat >= 0 ? "up" : "down"}">${nb(o.resultat)}</span>`}</td></tr>`).join("")}</table></div>` : `<p class="muted">Aucun ordre.</p>`}</div>
+  <p class="muted" style="text-align:center;font-size:12px;margin:8px 0 24px">Lecture seule, mise à jour toutes les 5 minutes depuis le PC. Simulation uniquement. By Jean GUILLAUME ·
+    <a href="#" id="deconnexion" style="color:var(--blue)">Se déconnecter</a></p>`;
+  $("#deconnexion").onclick = e => { e.preventDefault(); localStorage.removeItem("cx-affichage"); location.reload(); };
+}
+
+async function ouvrir(mdp, retenir) {
+  MDP = mdp;
+  const d = await charger();                      // échoue si le mot de passe est faux (AES-GCM refuse de déchiffrer)
+  if (retenir) localStorage.setItem("cx-affichage", mdp);
+  $("#connexion").hidden = true; $("#vue").hidden = false; $("#marque").hidden = false;
+  afficher(d);
+  clearInterval(minuteur);
+  minuteur = setInterval(() => charger().then(afficher).catch(() => {}), 60000);
+}
+
+$("#connexion").onsubmit = async e => {
+  e.preventDefault();
+  $("#erreur").textContent = "Vérification…";
+  try { await ouvrir($("#mdp").value, $("#retenir").checked); $("#erreur").textContent = ""; }
+  catch (err) { MDP = null; $("#erreur").textContent = err.name === "OperationError" ? "Mot de passe incorrect." : err.message; }
+};
+const memo = localStorage.getItem("cx-affichage");
+if (memo) ouvrir(memo, true).catch(() => { localStorage.removeItem("cx-affichage"); MDP = null; });
+</script>
+</body>
+</html>
